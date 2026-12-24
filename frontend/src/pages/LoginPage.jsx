@@ -20,16 +20,19 @@ const HIGHLIGHTS = [
     icon: Lock,
     title: "Immutable Forensic Custody",
     desc: "SHA-256 verification on ingestion with read-only original preservation.",
+    iconClass: "bg-blue-500/15 border-blue-400/25 text-blue-300 group-hover:bg-blue-500 group-hover:text-white",
   },
   {
     icon: Clock,
     title: "Unified UTC Reconstruction",
     desc: "Normalize heterogeneous logs into a single chronological incident timeline.",
+    iconClass: "bg-teal-500/15 border-teal-400/25 text-teal-300 group-hover:bg-teal-500 group-hover:text-white",
   },
   {
     icon: Sparkles,
     title: "Grounded AI & Human Review",
     desc: "Case-scoped RAG citations and ML anomaly indicators built for review.",
+    iconClass: "bg-indigo-500/15 border-indigo-400/25 text-indigo-300 group-hover:bg-indigo-500 group-hover:text-white",
   },
 ];
 
@@ -100,7 +103,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-[#F3F6FB]">
-      <div className="hidden lg:flex lg:col-span-5 bg-[#0B1221] bg-forensic-grid text-white p-8 xl:p-10 flex-col justify-between relative overflow-hidden">
+      <div className="hidden lg:flex lg:col-span-5 bg-[#0B1221] bg-forensic-grid text-white p-8 xl:p-10 flex-col justify-between relative overflow-hidden border-r border-slate-800/80">
         <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl animate-float-glow" />
         <div
           className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-teal-500/15 blur-3xl animate-float-glow"
@@ -132,9 +135,11 @@ export default function LoginPage() {
               return (
                 <div
                   key={item.title}
-                  className={`group flex items-start gap-3.5 rounded-xl bg-[#131F38]/85 backdrop-blur-sm border border-slate-800/90 p-3.5 transition-all duration-300 ease-out hover:border-blue-500/40 hover:bg-[#162442] hover:translate-x-1 animate-fade-up stagger-${idx + 2}`}
+                  className={`group flex items-start gap-3.5 rounded-xl bg-[#131F38]/90 backdrop-blur-sm border border-slate-800 p-3.5 transition-all duration-300 ease-out hover:border-blue-500/50 hover:bg-[#131F38] hover:translate-x-1 animate-fade-up stagger-${idx + 2}`}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:text-blue-300">
+                  <div
+                    className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 ${item.iconClass}`}
+                  >
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
@@ -147,7 +152,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative flex items-center justify-between text-xs text-slate-500 animate-fade-in">
+        <div className="relative flex items-center justify-between text-xs text-slate-400 animate-fade-in">
           <span>Role-based access • Append-only custody logging</span>
         </div>
       </div>
@@ -155,7 +160,7 @@ export default function LoginPage() {
       <div className="lg:col-span-7 flex items-center justify-center p-4 sm:p-6 lg:h-screen lg:overflow-hidden relative">
         <div className="w-full max-w-md space-y-3.5 animate-scale-in">
           <div className="lg:hidden text-center">
-            <div className="font-brand text-xl font-bold tracking-[0.22em] text-slate-950 leading-none">
+            <div className="font-brand text-xl font-bold tracking-[0.22em] text-slate-900 leading-none">
               FORENS<span className="text-blue-600">IQ</span>
             </div>
             <div className="text-xs font-medium text-slate-500 mt-1">
@@ -163,8 +168,8 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/55 overflow-hidden transition-all duration-300">
-            <div className="px-6 pt-5 pb-4 border-b border-slate-100 bg-slate-50/40">
+          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden transition-all duration-300">
+            <div className="px-6 pt-5 pb-4 border-b border-slate-100 bg-slate-50/70">
               <div key={mode} className="animate-tab-panel">
                 <h1 className="text-lg font-bold tracking-tight text-slate-900">
                   {isRegister ? "Create investigator account" : "Sign in to your workspace"}
@@ -181,7 +186,7 @@ export default function LoginPage() {
               <div className="relative grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-white shadow-sm border border-slate-200/60 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-white shadow-sm border border-slate-200/80 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isRegister ? "translate-x-full" : "translate-x-0"
                   }`}
                 />
@@ -189,7 +194,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => switchMode("login")}
                   className={`relative z-10 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 ${
-                    !isRegister ? "text-slate-900" : "text-slate-500 hover:text-slate-900"
+                    !isRegister ? "text-blue-600" : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
                   Sign In
@@ -198,7 +203,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => switchMode("register")}
                   className={`relative z-10 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 ${
-                    isRegister ? "text-slate-900" : "text-slate-500 hover:text-slate-900"
+                    isRegister ? "text-blue-600" : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
                   Register
@@ -223,7 +228,7 @@ export default function LoginPage() {
                         Full Name
                       </label>
                       <div className="relative group">
-                        <User className="w-4 h-4 text-slate-400 group-focus-within:text-slate-950 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <User className="w-4 h-4 text-slate-400 group-focus-within:text-slate-800 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
                         <input
                           type="text"
                           required={isRegister}
@@ -234,7 +239,7 @@ export default function LoginPage() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="John"
-                          className="w-full rounded-xl bg-white border border-slate-300 hover:border-slate-400 pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-none focus:outline-none focus:ring-0 focus:border-[1.5px] focus:border-slate-950 focus:pl-[calc(2.5rem_-_0.5px)] focus:pr-[calc(0.875rem_-_0.5px)] focus:py-[calc(0.5rem_-_0.5px)] transition-colors"
+                          className="w-full rounded-xl bg-white border border-slate-300 hover:border-slate-400 pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-none focus:outline-none focus:ring-1 focus:ring-slate-800 focus:border-slate-800 transition-colors"
                         />
                       </div>
                     </div>
@@ -246,14 +251,14 @@ export default function LoginPage() {
                     Email Address
                   </label>
                   <div className="relative group">
-                    <Mail className="w-4 h-4 text-slate-400 group-focus-within:text-slate-950 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-slate-400 group-focus-within:text-slate-800 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="john@forensiq.com"
-                      className="w-full rounded-xl bg-white border border-slate-300 hover:border-slate-400 pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-none focus:outline-none focus:ring-0 focus:border-[1.5px] focus:border-slate-950 focus:pl-[calc(2.5rem_-_0.5px)] focus:pr-[calc(0.875rem_-_0.5px)] focus:py-[calc(0.5rem_-_0.5px)] transition-colors"
+                      className="w-full rounded-xl bg-white border border-slate-300 hover:border-slate-400 pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-none focus:outline-none focus:ring-1 focus:ring-slate-800 focus:border-slate-800 transition-colors"
                     />
                   </div>
                 </div>
@@ -263,7 +268,7 @@ export default function LoginPage() {
                     Password
                   </label>
                   <div className="relative group">
-                    <Lock className="w-4 h-4 text-slate-400 group-focus-within:text-slate-950 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-slate-400 group-focus-within:text-slate-800 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type={showPassword ? "text" : "password"}
                       required
@@ -271,7 +276,7 @@ export default function LoginPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder={isRegister ? "Minimum 8 characters" : "Enter your password"}
-                      className="w-full rounded-xl bg-white border border-slate-300 hover:border-slate-400 pl-10 pr-10 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-none focus:outline-none focus:ring-0 focus:border-[1.5px] focus:border-slate-950 focus:pl-[calc(2.5rem_-_0.5px)] focus:pr-[calc(2.5rem_-_0.5px)] focus:py-[calc(0.5rem_-_0.5px)] transition-colors"
+                      className="w-full rounded-xl bg-white border border-slate-300 hover:border-slate-400 pl-10 pr-10 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-none focus:outline-none focus:ring-1 focus:ring-slate-800 focus:border-slate-800 transition-colors"
                     />
                     <button
                       type="button"
@@ -312,7 +317,7 @@ export default function LoginPage() {
                             <span
                               key={item.key}
                               className={`inline-flex items-center gap-1 text-[11px] font-medium transition-colors duration-200 ${
-                                item.met ? "text-emerald-700" : "text-slate-400"
+                                item.met ? "text-emerald-700 font-semibold" : "text-slate-400"
                               }`}
                             >
                               <Check className={`w-3 h-3 transition-opacity ${item.met ? "opacity-100" : "opacity-35"}`} />
@@ -329,7 +334,7 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group w-full py-2.5 rounded-xl text-sm font-semibold text-white bg-slate-950 hover:bg-slate-800 active:scale-[0.98] shadow-sm shadow-slate-950/15 disabled:opacity-50 transition-all inline-flex items-center justify-center gap-2"
+                    className="group w-full py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-[0.98] shadow-md shadow-blue-600/20 disabled:opacity-50 transition-all inline-flex items-center justify-center gap-2"
                   >
                     {submitting ? (
                       <>
